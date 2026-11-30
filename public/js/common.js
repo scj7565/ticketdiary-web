@@ -3,9 +3,6 @@
 // 공연 데이터 불러오기, 공연 데이터 fetch는 이 함수 한 곳에서만 사용
 function loadConcerts() {
   return fetch("data/concerts.json").then(function (response) {
-    if (!response.ok) {
-      throw new Error("공연 데이터를 불러오지 못했습니다.");
-    }
     return response.json();
   });
 }
@@ -47,9 +44,9 @@ function toDateText(date) {
 }
 
 // "2026.11.20"(공연 데이터) 또는 "2026-11-20"(티켓) 형식의 글을 Date로 변환
+// 시간 "T00:00:00"을 붙여 사용자 컴퓨터 기준의 그날 0시로 해석
 function parseDate(text) {
-  const parts = text.split(".").join("-").split("-");
-  return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  return new Date(text.split(".").join("-") + "T00:00:00");
 }
 
 // "2026-11-20" → "2026.11.20 (금)"
@@ -59,8 +56,7 @@ function formatDate(dateText) {
 
 // 관람일까지 남은 날수, 오늘이면 0, 지났으면 음수
 function daysUntil(dateText) {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const today = parseDate(toDateText(new Date())); // 오늘 0시
   return Math.round((parseDate(dateText).getTime() - today.getTime()) / 86400000);
 }
 
@@ -105,11 +101,11 @@ function parsePrices(guidance) {
     if (text.indexOf(",") === 0) {
       text = text.slice(1).trim(); // 앞의 쉼표 제거
     }
-    const space = text.lastIndexOf(" "); // 등급 이름과 가격 사이의 공백
-    if (space > 0) {
+    const words = text.split(" "); // 마지막 단어는 가격, 앞의 단어들은 등급 이름
+    if (words.length > 1) {
       result.push({
-        name: text.slice(0, space).trim(),
-        price: Number(text.slice(space + 1).split(",").join("")),
+        name: words.slice(0, words.length - 1).join(" ").trim(),
+        price: Number(words[words.length - 1].split(",").join("")),
       });
     }
   });

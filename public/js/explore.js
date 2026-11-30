@@ -21,7 +21,6 @@ function createPoster(concert) {
     const img = document.createElement("img");
     img.src = concert.poster;
     img.alt = concert.prfnm + " 포스터";
-    img.loading = "lazy"; // 화면에 가까워졌을 때 불러오기
     poster.appendChild(img);
   } else {
     poster.innerText = "포스터 없음";
@@ -34,7 +33,6 @@ function createCard(concert) {
   const li = document.createElement("li");
 
   const button = document.createElement("button");
-  button.type = "button";
   button.classList.add("poster-card");
   button.addEventListener("click", function () {
     openModal(concert);
@@ -74,8 +72,8 @@ function createItem(concert) {
   info.appendChild(detail);
 
   const add = document.createElement("button");
-  add.type = "button";
-  add.classList.add("button", "add-button");
+  add.classList.add("button");
+  add.classList.add("add-button");
   add.innerText = "티켓 추가";
   add.addEventListener("click", function () {
     openModal(concert);
@@ -207,7 +205,7 @@ function addTicket() {
 
   // 방금 추가한 티켓이 보이도록 다이어리의 탭을 "전체"로 초기화
   sessionStorage.setItem("diaryTab", "tab-all");
-  location.href = "diary.html";
+  location.href = "index.html";
 }
 
 gradeSelect.addEventListener("change", function () {

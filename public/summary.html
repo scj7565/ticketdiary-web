@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>결산 | Ticket Diary</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/summary.css">
 </head>
 <body>
   <header class="site-header">
@@ -12,9 +13,8 @@
       <a class="logo" href="index.html">Ticket Diary</a>
       <nav>
         <ul class="menu">
-          <li><a href="index.html">홈</a></li>
+          <li><a href="index.html">내 다이어리</a></li>
           <li><a href="explore.html">공연 찾기</a></li>
-          <li><a href="diary.html">내 다이어리</a></li>
           <li><a class="active" href="summary.html">결산</a></li>
         </ul>
       </nav>
@@ -22,11 +22,64 @@
   </header>
 
   <main class="content">
-    <h1 class="page-title">결산</h1>
+    <div class="year-row">
+      <label for="year">연도</label>
+      <select id="year"></select>
+      <span class="note">관람 완료한 티켓 기준</span>
+    </div>
+
+    <p class="message hidden" id="message"></p>
+
+    <div id="report">
+      <dl class="stats">
+        <div>
+          <dt>관람 횟수</dt>
+          <dd id="stat-count"></dd>
+        </div>
+        <div>
+          <dt>총 지출</dt>
+          <dd id="stat-total"></dd>
+          <dd class="sub" id="stat-total-note"></dd>
+        </div>
+        <div>
+          <dt>최고가 공연</dt>
+          <dd id="stat-max"></dd>
+          <dd class="sub" id="stat-max-name"></dd>
+        </div>
+      </dl>
+
+      <section class="block">
+        <h2>월별 관람</h2>
+        <ol class="chart-row chart-counts" id="chart-counts"></ol>
+        <canvas id="chart" width="1200" height="200"></canvas>
+        <ol class="chart-row chart-months">
+          <li>1월</li>
+          <li>2월</li>
+          <li>3월</li>
+          <li>4월</li>
+          <li>5월</li>
+          <li>6월</li>
+          <li>7월</li>
+          <li>8월</li>
+          <li>9월</li>
+          <li>10월</li>
+          <li>11월</li>
+          <li>12월</li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <h2>많이 간 공연장 TOP 5</h2>
+        <ol class="top-list" id="top-list"></ol>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <p>공연 데이터 출처: KOPIS 공연예술통합전산망</p>
   </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/summary.js"></script>
 </body>
 </html>

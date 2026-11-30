@@ -99,7 +99,6 @@ function createRow(text, done, onToggle, onDelete) {
 
   if (onToggle !== null) {
     const completeButton = document.createElement("button");
-    completeButton.type = "button";
     completeButton.classList.add("button");
     completeButton.innerText = "완료";
     completeButton.addEventListener("click", function () {
@@ -110,7 +109,6 @@ function createRow(text, done, onToggle, onDelete) {
   }
 
   const deleteButton = document.createElement("button");
-  deleteButton.type = "button";
   deleteButton.classList.add("button");
   deleteButton.innerText = "삭제";
   deleteButton.addEventListener("click", onDelete);
@@ -186,7 +184,7 @@ function deleteTicket() {
   }
   tickets.splice(tickets.indexOf(ticket), 1);
   saveTickets(tickets);
-  location.href = "diary.html";
+  location.href = "index.html";
 }
 
 // 페이지가 열리면 저장된 티켓에서 다이어리에서 선택한 티켓 찾기
@@ -215,7 +213,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   if (ticket.setlist === undefined) {
     ticket.setlist = [];
-  } else if (typeof ticket.setlist === "string") {
+  } else if (typeof(ticket.setlist) === "string") {
     // 예전에 글 한 덩어리로 저장한 셋리스트는 줄마다 곡 하나로 분리
     ticket.setlist = ticket.setlist.split("\n").filter(function (line) {
       return line.trim() !== "";
