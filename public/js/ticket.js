@@ -160,6 +160,19 @@ function openModal() {
   grades = fillGradeOptions(gradeSelect, priceText, ticket.concert, ticket.grade);
   seatInput.value = ticket.seat;
   modalBox.classList.add("active");
+
+  // 티켓을 추가할 때 가격 안내를 불러오지 못한 경우 다시 시도
+  const target = ticket.concert;
+  if (target.pcseguidance === undefined) {
+    priceText.innerText = "가격 안내를 불러오는 중입니다.";
+    loadPriceGuidance(target)
+      .then(function () {
+        grades = fillGradeOptions(gradeSelect, priceText, target, ticket.grade);
+      })
+      .catch(function () {
+        priceText.innerText = "가격 안내를 불러오지 못했습니다.";
+      });
+  }
 }
 
 // 수정한 내용 저장

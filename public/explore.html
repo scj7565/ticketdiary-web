@@ -22,12 +22,13 @@
   </header>
 
   <main class="content">
-    <div class="filter">
+    <form class="filter">
       <label>
         <span>검색</span>
-        <input type="search" id="keyword" placeholder="공연명 또는 공연장">
+        <input type="search" id="keyword" placeholder="공연명">
       </label>
-    </div>
+      <button type="submit" class="button" id="search">검색</button>
+    </form>
 
     <p class="result-count" id="count"></p>
     <ul class="poster-grid" id="grid"></ul>

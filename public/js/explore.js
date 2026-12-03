@@ -1,4 +1,4 @@
-// 공연 찾기: 공연 목록을 불러와 표시하고 검색어로 필터링
+// 공연 찾기: 공연 목록을 불러와 표시하고 공연명으로 검색
 
 const keywordInput = document.querySelector("#keyword");
 const countText = document.querySelector("#count");
@@ -9,9 +9,11 @@ const moreButton = document.querySelector("#more");
 const GRID_SIZE = 10; // 검색 전 표시하는 포스터 수
 const PAGE_SIZE = 20; // 검색 결과를 한 번에 표시하는 공연 수
 
-let concerts = []; // 불러온 전체 공연
-let matches = []; // 검색어에 맞는 공연
+let matches = []; // 검색 결과 공연
 let shown = 0; // 지금까지 화면에 출력한 공연 수
+let isSample = false; // 검색 결과가 샘플 데이터인지 여부
+let searchNumber = 0; // 마지막 검색의 번호, 늦게 도착한 이전 검색 결과를 버리는 데 사용
+let guideText = "공연 목록을 불러오는 중입니다."; // 검색 전 화면의 안내 글
 
 // 포스터 칸 생성, 포스터가 없으면 "포스터 없음" 표시
 function createPoster(concert) {
@@ -98,6 +100,11 @@ function renderMore() {
   } else {
     countText.innerText = "공연 " + matches.length + "건 중 " + shown + "건 표시";
   }
+  if (isSample) {
+    countText.innerText += " (서버에 연결할 수 없어 샘플 공연에서 검색)";
+  } else if (matches.length === 50) { // 서버는 최대 50건 전달
+    countText.innerText += " (최대 50건, 찾는 공연이 없으면 공연명을 더 자세히 입력해 주세요)";
+  }
 
   if (shown >= matches.length) {
     moreButton.classList.add("hidden");
@@ -107,7 +114,7 @@ function renderMore() {
 }
 
 // 공연을 무작위로 섞어 GRID_SIZE건을 선택해 포스터 칸에 출력, 페이지를 열 때 한 번만 실행
-function renderGrid() {
+function renderGrid(concerts) {
   const picks = concerts.slice().sort(function () {
     return Math.random() - 0.5;
   });
@@ -116,28 +123,46 @@ function renderGrid() {
   });
 }
 
-// 검색어가 없으면 포스터 모음, 있으면 검색 결과 목록 표시
-function render() {
-  const keyword = keywordInput.value.trim().toLowerCase();
+// 검색 전 화면(포스터 모음) 표시
+function showGrid() {
+  gridEl.classList.remove("hidden");
+  listEl.classList.add("hidden");
+  moreButton.classList.add("hidden");
+  countText.innerText = guideText;
+}
+
+// 검색어로 공연을 불러와 목록으로 표시, 검색어가 없으면 포스터 모음 표시
+function search() {
+  const keyword = keywordInput.value.trim();
+  searchNumber += 1;
+  const number = searchNumber;
 
   if (keyword === "") {
-    gridEl.classList.remove("hidden");
-    listEl.classList.add("hidden");
-    moreButton.classList.add("hidden");
-    countText.innerText = "포스터를 누르면 티켓을 추가할 수 있습니다.";
+    showGrid();
     return;
   }
 
   gridEl.classList.add("hidden");
   listEl.classList.remove("hidden");
-
-  matches = concerts.filter(function (c) {
-    return c.prfnm.toLowerCase().includes(keyword) || c.fcltynm.toLowerCase().includes(keyword);
-  });
-
   listEl.innerHTML = "";
-  shown = 0;
-  renderMore();
+  moreButton.classList.add("hidden");
+  countText.innerText = "검색 중입니다.";
+
+  loadConcerts(keyword)
+    .then(function (result) {
+      if (number !== searchNumber) { // 그 사이에 다시 검색한 경우
+        return;
+      }
+      matches = result.list;
+      isSample = result.sample;
+      shown = 0;
+      renderMore();
+    })
+    .catch(function () {
+      if (number === searchNumber) {
+        countText.innerText = "공연 목록을 불러오지 못했습니다.";
+      }
+    });
 }
 
 // ---------- 티켓 추가 창 ----------
@@ -150,6 +175,7 @@ const priceText = document.querySelector("#ticket-price");
 
 let selectedConcert = null; // 창에서 티켓을 추가할 공연
 let grades = []; // 선택한 공연의 좌석 등급과 가격
+let loadingPrice = false; // 가격 안내를 불러오는 중인지 여부
 
 // 선택한 공연의 정보를 채우고 창 열기
 function openModal(concert) {
@@ -173,14 +199,40 @@ function openModal(concert) {
   fillDateOptions(dateSelect, concert, "");
   grades = fillGradeOptions(gradeSelect, priceText, concert, "");
   seatInput.value = "";
+  loadingPrice = false;
 
   modalBox.classList.add("active");
+
+  // KOPIS 목록에는 가격 안내가 없어 상세에서 불러오기
+  if (concert.pcseguidance === undefined) {
+    loadingPrice = true;
+    priceText.innerText = "가격 안내를 불러오는 중입니다.";
+    loadPriceGuidance(concert)
+      .then(function () {
+        if (selectedConcert !== concert) { // 그 사이에 다른 공연의 창을 연 경우
+          return;
+        }
+        loadingPrice = false;
+        grades = fillGradeOptions(gradeSelect, priceText, concert, "");
+      })
+      .catch(function () {
+        if (selectedConcert !== concert) {
+          return;
+        }
+        loadingPrice = false;
+        priceText.innerText = "가격 안내를 불러오지 못했습니다.";
+      });
+  }
 }
 
 // 입력한 내용으로 티켓을 저장하고 내 다이어리로 이동
 function addTicket() {
   if (dateSelect.value === "") {
     alert("관람일을 선택해 주세요.");
+    return;
+  }
+  if (loadingPrice) {
+    alert("가격 안내를 불러오는 중입니다. 잠시 후 다시 눌러 주세요.");
     return;
   }
 
@@ -216,20 +268,39 @@ document.querySelector("#modal-close").addEventListener("click", function () {
 });
 document.querySelector("#modal-add").addEventListener("click", addTicket);
 
-// 공연 목록을 불러와 화면 출력
+// 공연 목록을 불러와 포스터 모음 출력
 function init() {
-  loadConcerts()
-    .then(function (data) {
-      concerts = data;
-      renderGrid();
-      render();
+  showGrid();
+  loadConcerts("")
+    .then(function (result) {
+      renderGrid(result.list);
+      guideText = "포스터를 누르면 티켓을 추가할 수 있습니다.";
+      if (result.sample) {
+        guideText += " (서버에 연결할 수 없어 샘플 공연 표시)";
+      }
+      if (keywordInput.value.trim() === "") {
+        showGrid();
+      }
     })
     .catch(function () {
-      countText.innerText = "공연 목록을 불러오지 못했습니다. Live Server로 열었는지 확인해 주세요.";
+      guideText = "공연 목록을 불러오지 못했습니다. 서버나 Live Server로 열었는지 확인해 주세요.";
+      if (keywordInput.value.trim() === "") {
+        showGrid();
+      }
     });
 }
 
-keywordInput.addEventListener("input", render);
+// "검색" 버튼, 입력칸에서 Enter를 눌러도 버튼의 click 발생
+document.querySelector("#search").addEventListener("click", function (e) {
+  e.preventDefault(); // 페이지 새로고침 방지
+  search();
+});
+// 검색어를 모두 지우면 바로 포스터 모음으로 복귀
+keywordInput.addEventListener("input", function () {
+  if (keywordInput.value.trim() === "") {
+    search();
+  }
+});
 moreButton.addEventListener("click", renderMore);
 
 init();

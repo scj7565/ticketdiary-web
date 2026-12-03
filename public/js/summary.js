@@ -61,9 +61,8 @@ function renderChart(list) {
     }
   });
 
-  // 이전에 그린 막대를 배경색으로 덮어 지우기
-  ctx.fillStyle = "#fbfbf9";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  // 이전에 그린 막대 지우기
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   countList.innerHTML = "";
   const slot = canvas.width / 12; // 한 달이 차지하는 너비

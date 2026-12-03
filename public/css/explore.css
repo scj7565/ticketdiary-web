@@ -39,6 +39,12 @@
   outline-offset: 2px;
 }
 
+/* 검색 버튼의 높이를 검색창과 동일하게 */
+.filter .button {
+  height: 40px;
+  padding: 0 24px;
+}
+
 /* ---------- 검색 전: 포스터 모음 ---------- */
 .poster-grid {
   display: grid;
