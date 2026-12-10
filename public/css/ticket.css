@@ -151,8 +151,10 @@ dt {
   font-size: 0.875rem;
 }
 
-/* 체크리스트, 셋리스트: 한 줄에 하나, 오른쪽 끝에 버튼 */
+/* 체크리스트, 셋리스트: 한 줄에 하나, 오른쪽 끝에 버튼, 7줄을 넘으면 목록 안에서 스크롤 */
 .checklist {
+  max-height: 302px;
+  overflow-y: auto;
   margin: 0 0 12px;
   padding: 0;
   list-style: none;
