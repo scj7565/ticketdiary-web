@@ -40,7 +40,9 @@ function loadPriceGuidance(concert) {
 }
 
 // ---------- 티켓 저장 (localStorage) ----------
-// 티켓 한 장: { id, concert(공연 정보 전체), date("2026-11-20"), grade, price(숫자 또는 null), seat }
+// 티켓 한 장: { id, concert(공연 정보 전체), date("2026-11-20"), grade, price(숫자 또는 null), seat,
+//             memo, review, setlist(곡 제목 배열), checklist([{ text, done }]) }
+// memo부터 checklist까지는 티켓 상세 페이지를 처음 열 때 추가
 
 // 저장된 티켓 배열 불러오기, 저장된 것이 없으면 빈 배열
 function loadTickets() {
@@ -56,6 +58,24 @@ function loadTickets() {
 // 티켓 배열을 글자로 바꿔 저장
 function saveTickets(tickets) {
   localStorage.setItem("tickets", JSON.stringify(tickets));
+}
+
+// 예시 티켓 파일을 불러와 저장된 목록에 없는 것만 추가
+// 추가한 뒤 "demoAdded"에 표시를 남겨, 삭제한 예시가 다시 들어오지 않도록 함
+function loadDemoTickets() {
+  return requestJson("data/demo-tickets.json").then(function (list) {
+    const tickets = loadTickets();
+    list.forEach(function (demo) {
+      const same = tickets.filter(function (t) {
+        return t.id === demo.id;
+      });
+      if (same.length === 0) {
+        tickets.push(demo);
+      }
+    });
+    saveTickets(tickets);
+    localStorage.setItem("demoAdded", "yes");
+  });
 }
 
 // ---------- 날짜 ----------

@@ -23,15 +23,28 @@
 
   <main class="content">
     <div class="controls">
-      <div class="tabs">
-        <button type="button" id="tab-all">전체</button>
-        <button type="button" id="tab-upcoming">예정</button>
-        <button type="button" id="tab-done">관람 완료</button>
+      <div class="tabs" id="tabs">
+        <button type="button" id="tab-all">전체 <span id="count-all"></span></button>
+        <button type="button" id="tab-upcoming">예정 <span id="count-upcoming"></span></button>
+        <button type="button" id="tab-done">관람 완료 <span id="count-done"></span></button>
+      </div>
+      <div class="year-row hidden" id="year-row">
+        <button type="button" id="year-prev" title="이전 해">‹</button>
+        <h2><span id="year-title"></span> <span class="year-count" id="year-count"></span></h2>
+        <button type="button" id="year-next" title="다음 해">›</button>
+      </div>
+      <div class="views">
+        <button type="button" id="view-list">목록</button>
+        <button type="button" id="view-month">월별</button>
       </div>
     </div>
 
     <p class="result-count" id="count"></p>
     <ul class="ticket-list" id="list"></ul>
+
+    <section class="year-view hidden" id="year-view">
+      <ul class="months" id="months"></ul>
+    </section>
   </main>
 
   <footer class="site-footer">

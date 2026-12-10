@@ -93,7 +93,7 @@ a:focus-visible {
   width: 100%;
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 56px var(--gutter);
+  padding: 32px var(--gutter) 56px;
 }
 
 .page-title {
@@ -312,6 +312,11 @@ a:focus-visible {
 
   .seat-row select {
     width: 100%;
+  }
+
+  /* 세로 배치에서 flex: 1은 높이를 줄이므로 해제 */
+  .seat-row input {
+    flex: none;
   }
 }
 

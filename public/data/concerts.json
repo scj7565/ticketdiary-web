@@ -10,7 +10,7 @@
   { "mt20id": "PF900009", "prfnm": "여름의 끝에서 앙코르 콘서트", "prfpdfrom": "2026.10.03", "prfpdto": "2026.10.04", "fcltynm": "인스파이어 아레나", "pcseguidance": "스탠딩 154,000원, 지정석 143,000원", "poster": "", "genrenm": "대중음악" },
   { "mt20id": "PF900010", "prfnm": "빗소리 발라드 콘서트", "prfpdfrom": "2026.12.05", "prfpdto": "2026.12.06", "fcltynm": "세종문화회관 대극장", "pcseguidance": "VIP석 154,000원, R석 132,000원, S석 99,000원, A석 77,000원", "poster": "", "genrenm": "대중음악" },
   { "mt20id": "PF900011", "prfnm": "록 큐브 2026", "prfpdfrom": "2026.12.12", "prfpdto": "2026.12.13", "fcltynm": "KINTEX 제1전시장", "pcseguidance": "스탠딩 121,000원, 지정석 110,000원", "poster": "", "genrenm": "대중음악" },
-  { "mt20id": "PF900012", "prfnm": "힙합 나이트 라이브 시리즈", "prfpdfrom": "2026.11.20", "prfpdto": "2026.11.21", "fcltynm": "예스24라이브홀", "pcseguidance": "스탠딩 99,000원", "poster": "", "genrenm": "대중음악" },
+  { "mt20id": "PF900012", "prfnm": "힙합 나이트 라이브 시리즈", "prfpdfrom": "2026.11.20", "prfpdto": "2026.11.21", "fcltynm": "YES24 라이브홀", "pcseguidance": "스탠딩 99,000원", "poster": "", "genrenm": "대중음악" },
   { "mt20id": "PF900013", "prfnm": "겨울 시티팝 라이브", "prfpdfrom": "2026.12.19", "prfpdto": "2026.12.20", "fcltynm": "블루스퀘어 마스터카드홀", "pcseguidance": "R석 121,000원, S석 99,000원", "poster": "", "genrenm": "대중음악" },
   { "mt20id": "PF900014", "prfnm": "첫눈 콘서트 – 목소리의 온도", "prfpdfrom": "2026.11.27", "prfpdto": "2026.11.29", "fcltynm": "광림아트센터 장천홀", "pcseguidance": "전석 88,000원", "poster": "", "genrenm": "대중음악" },
   { "mt20id": "PF900015", "prfnm": "소란한 오후 3집 발매 기념 공연", "prfpdfrom": "2026.10.17", "prfpdto": "2026.10.17", "fcltynm": "YES24 라이브홀", "pcseguidance": "스탠딩 82,500원", "poster": "", "genrenm": "대중음악" },

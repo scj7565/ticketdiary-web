@@ -82,7 +82,7 @@ function render() {
   document.querySelector("#write-saved").innerText = "";
 }
 
-// 목록 한 줄 생성, 글, "완료" 버튼(체크리스트만), "삭제" 버튼 포함
+// 목록 한 줄 생성, 글, "완료"/"취소" 버튼(체크리스트만), "삭제" 버튼 포함
 function createRow(text, done, onToggle, onDelete) {
   const li = document.createElement("li");
 
@@ -99,17 +99,19 @@ function createRow(text, done, onToggle, onDelete) {
 
   if (onToggle !== null) {
     const completeButton = document.createElement("button");
-    completeButton.classList.add("button");
-    completeButton.innerText = "완료";
+    completeButton.classList.add("text-button");
+    completeButton.innerText = done ? "취소" : "완료"; // 완료한 준비물은 "취소"
     completeButton.addEventListener("click", function () {
       content.classList.toggle("completed");
-      onToggle(content.classList.contains("completed"));
+      const checked = content.classList.contains("completed");
+      completeButton.innerText = checked ? "취소" : "완료";
+      onToggle(checked);
     });
     buttons.appendChild(completeButton);
   }
 
   const deleteButton = document.createElement("button");
-  deleteButton.classList.add("button");
+  deleteButton.classList.add("text-button");
   deleteButton.innerText = "삭제";
   deleteButton.addEventListener("click", onDelete);
   buttons.appendChild(deleteButton);

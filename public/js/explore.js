@@ -257,6 +257,8 @@ function addTicket() {
 
   // 방금 추가한 티켓이 보이도록 다이어리의 탭을 "전체"로 초기화
   sessionStorage.setItem("diaryTab", "tab-all");
+  // 월별 보기에서도 보이도록 추가한 티켓의 연도로 이동
+  sessionStorage.setItem("diaryYear", dateSelect.value.slice(0, 4));
   location.href = "index.html";
 }
 

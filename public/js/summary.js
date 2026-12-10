@@ -69,7 +69,7 @@ function renderChart(list) {
   ctx.fillStyle = "#1238d6";
   counts.forEach(function (count, index) {
     const li = document.createElement("li");
-    li.innerText = count;
+    li.innerText = count > 0 ? count : ""; // 관람이 없는 달은 숫자 생략
     countList.appendChild(li);
 
     const height = (count / max) * canvas.height;
