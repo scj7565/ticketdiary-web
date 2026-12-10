@@ -2,7 +2,7 @@
 
 예매한 공연을 티켓 카드로 모아 기록하는 웹 다이어리입니다. 공연 전에는 D-day와 준비물을, 공연 후에는 후기와 셋리스트를 기록하고, 연간 관람 결산을 보여 줍니다.
 
-Node.js(Express) 서버로 실행하며 Render(https://ticketdiary-web.onrender.com)에 배포합니다. GitHub Pages(https://scj7565.github.io/ticketdiary-web/)에서는 서버 없이 샘플 데이터로 화면을 볼 수 있습니다.
+Node.js(Express) 서버로 실행하며 Render(https://ticketdiary-web.onrender.com) 에 배포합니다. GitHub Pages(https://scj7565.github.io/ticketdiary-web/) 에서는 서버 없이 샘플 데이터로 화면을 볼 수 있습니다.
 
 ## 1. 개요
 
